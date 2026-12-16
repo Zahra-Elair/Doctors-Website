@@ -54,7 +54,11 @@ export interface OpeningHours {
 
 export const siteConfig = {
   /** Public URL of the site (used for SEO, sitemap, Open Graph). */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "http://localhost:3000"),
 
   doctor: {
     name: { fr: "Dr Aziza Debbiche", ar: "الدكتورة عزيزة دبيش" } as Localized,
