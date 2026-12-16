@@ -22,8 +22,9 @@ export function absoluteUrl(path: string) {
 }
 
 /** "à Tunis" / "في تونس" when the city is set, otherwise "en Tunisie" / "في تونس". */
-export function cityVars(dict: Dictionary) {
-  const city = siteConfig.contact.address.city;
+export function cityVars(dict: Dictionary, locale: Locale) {
+  const { city: rawCity, cityName } = siteConfig.contact.address;
+  const city = cityName?.[locale] ?? rawCity;
   return {
     atCity: city ? fill(dict.meta.atCity, { city }) : dict.meta.atCountry,
     cityName: city ?? dict.meta.defaultCity,
@@ -33,7 +34,7 @@ export function cityVars(dict: Dictionary) {
 export function pageMetadata(locale: Locale, dict: Dictionary, page: PageKey): Metadata {
   const doctor = siteConfig.doctor.name[locale];
   const m = dict.meta[page];
-  const vars = cityVars(dict);
+  const vars = cityVars(dict, locale);
   const title = fill(m.title, vars);
   const description = fill(m.description, vars);
   const path = pagePaths[page];
@@ -80,7 +81,7 @@ export function practiceJsonLd(locale: Locale, dict: Dictionary) {
     "@type": ["Physician", "MedicalClinic"],
     "@id": absoluteUrl(`/${locale}#practice`),
     name: doctor.name[locale],
-    description: fill(dict.meta.home.description, cityVars(dict)),
+    description: fill(dict.meta.home.description, cityVars(dict, locale)),
     url: absoluteUrl(`/${locale}`),
     medicalSpecialty: ["Gynecologic", "Obstetric"],
     availableLanguage: ["fr", "ar"],

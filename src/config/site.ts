@@ -123,7 +123,9 @@ export const siteConfig = {
     email: null as string | null,
     address: {
       street: "[Adresse du cabinet]" as string | null, // PLACEHOLDER
-      city: "[Ville]" as string | null, // PLACEHOLDER
+      city: "Tunis" as string | null,
+      /** City as written in each language, used in page titles and descriptions. */
+      cityName: { fr: "Tunis", ar: "تونس" } as Record<Locale, string> | null,
       postalCode: "[Code postal]" as string | null, // PLACEHOLDER
       region: null as string | null,
       country: "TN",
